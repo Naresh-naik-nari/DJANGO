@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styled Form & Table</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        form {
+            width: 50%;
+            margin: 0 auto 30px auto;
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e1ffe1;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 10px auto 0 auto;
+            font-size: 16px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #045d04;
+        }
+    </style>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ data.as_table }}
+        </table>
+        <input type="submit" value="SUBMIT">
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+            <th>EMAIL</th>
+            <th>PIN</th>
+            <th>CITY</th>
+            <th>DELETE</th>
+            <th>EDIT</th>
+            <th>VIEW</th>
+        </tr>
+        {% for x in form %}
+        <tr>
+            <td>{{ x.name }}</td>
+            <td>{{ x.email }}</td>
+            <td>{{ x.pin }}</td>
+            <td>{{ x.city }}</td>
+            <td><a href="{% url 'delete' x.id %}">Delete</a></td>   
+            <td><a href="{% url 'edit' x.id %}">Edit</a></td>   
+            <td><a href="{% url 'view' x.id %}">View</a></td>   
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

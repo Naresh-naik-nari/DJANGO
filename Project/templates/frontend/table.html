@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .no-image {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <button><a href="{% url 'staff' %}">Home</a></button>
+    <button><a href="{% url 'form1' %}">Add</a></button>
+    <table>
+        <tr>
+            <th>Role_No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Image</th>
+            <th>delete</th>
+            <th>update</th>
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{x.value}}</td>
+            <td>{{x.name}}</td>
+            <td>{{x.email}}</td>
+            <td>{{x.password}}</td>
+            <td>
+                {% if x.image and x.image.url %}
+                    <a href="{% url 'images' x.id %}"><img src="{{x.image.url}}" style="width: 100px; height: 100px;"></a>
+                {% else %}
+                    <span class="no-image">No image uploaded</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="post" action="{% url 'delete' x.id %}">
+                    {% csrf_token %}
+                    <input type="submit" value="Delete">
+                </form>
+            </td>
+            <td>
+                <form method="post" action="{% url 'update' x.id %}">
+                    {% csrf_token %}
+                    <input type="submit" value="Update">
+                </form>
+            </td>    
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>

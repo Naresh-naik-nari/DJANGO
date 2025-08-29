@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Loan Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Register</h3>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="user_type" class="form-label">User Type</label>
+                        <select class="form-control" name="user_type" id="user_type" required>
+                            <option value="">Select User Type</option>
+                            <option value="customer">Customer</option>
+                            <option value="agent">Agent</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Agent-specific fields -->
+                    <div id="agent-fields" style="display: none;">
+                        <div class="mb-3">
+                            <label for="employee_id" class="form-label">Employee ID</label>
+                            <input type="text" class="form-control" name="employee_id">
+                        </div>
+                        <div class="mb-3">
+                            <label for="department" class="form-label">Department</label>
+                            <input type="text" class="form-control" name="department">
+                        </div>
+                    </div>
+                    
+                    <!-- Customer-specific fields -->
+                    <div id="customer-fields" style="display: none;">
+                        <div class="mb-3">
+                            <label for="date_of_birth" class="form-label">Date of Birth</label>
+                            <input type="date" class="form-control" name="date_of_birth">
+                        </div>
+                        <div class="mb-3">
+                            <label for="income" class="form-label">Annual Income</label>
+                            <input type="number" class="form-control" name="income" step="0.01">
+                        </div>
+                        <div class="mb-3">
+                            <label for="employment_status" class="form-label">Employment Status</label>
+                            <input type="text" class="form-control" name="employment_status">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <a href="{% url 'login' %}" class="btn btn-secondary">Already have an account? Login</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('user_type').addEventListener('change', function() {
+    const userType = this.value;
+    const agentFields = document.getElementById('agent-fields');
+    const customerFields = document.getElementById('customer-fields');
+    
+    if (userType === 'agent') {
+        agentFields.style.display = 'block';
+        customerFields.style.display = 'none';
+    } else if (userType === 'customer') {
+        agentFields.style.display = 'none';
+        customerFields.style.display = 'block';
+    } else {
+        agentFields.style.display = 'none';
+        customerFields.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}
